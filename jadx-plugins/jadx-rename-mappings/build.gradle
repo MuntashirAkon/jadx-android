@@ -4,6 +4,10 @@ plugins {
 
 apply from: "$gradle.ext.jadxRoot/common.gradle"
 
+android {
+	namespace "io.github.muntashirakon.jadx_rename_mappings"
+}
+
 dependencies {
 	api(project(":jadx-core"))
 

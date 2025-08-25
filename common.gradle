@@ -3,11 +3,11 @@ apply plugin: 'checkstyle'
 apply plugin: 'maven-publish'
 
 android {
-	compileSdkVersion 33
+	compileSdkVersion 35
 
 	defaultConfig {
 		minSdkVersion 21
-		targetSdkVersion 33
+		targetSdkVersion 35
 	}
 
 	buildTypes {
@@ -25,11 +25,12 @@ android {
 
 version = jadxVersion
 
-afterEvaluate {
-	publishing {
-		publications {
-			release(MavenPublication) {
-				from components.release
+
+publishing {
+	publications {
+		release(MavenPublication) {
+			afterEvaluate {
+				from components.findByName('release')
 			}
 		}
 	}

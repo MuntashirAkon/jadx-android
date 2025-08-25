@@ -1,5 +1,9 @@
 apply from: "$gradle.ext.jadxRoot/common.gradle"
 
+android {
+	namespace "io.github.muntashirakon.jadx_raung_input"
+}
+
 dependencies {
 	api(project(":jadx-core"))
 
